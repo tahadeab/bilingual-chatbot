@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome - AI Chatbot{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1>
+            {% if g.lang_code == 'es' %}
+                🤖 Tu Asistente AI Bilingüe
+            {% else %}
+                🤖 Your Bilingual AI Assistant
+            {% endif %}
+        </h1>
+        <p class="tagline">
+            {% if g.lang_code == 'es' %}
+                Chatea de forma natural en inglés o español con IA local
+            {% else %}
+                Chat naturally in English or Spanish with local AI
+            {% endif %}
+        </p>
+        <div class="features">
+            <div class="feature">
+                <span class="icon">🌐</span>
+                <h3>
+                    {% if g.lang_code == 'es' %}
+                        Bilingüe
+                    {% else %}
+                        Bilingual
+                    {% endif %}
+                </h3>
+                <p>
+                    {% if g.lang_code == 'es' %}
+                        Responde en el idioma de tu consulta
+                    {% else %}
+                        Responds in your query language
+                    {% endif %}
+                </p>
+            </div>
+            <div class="feature">
+                <span class="icon">⚡</span>
+                <h3>
+                    {% if g.lang_code == 'es' %}
+                        Local
+                    {% else %}
+                        Local
+                    {% endif %}
+                </h3>
+                <p>
+                    {% if g.lang_code == 'es' %}
+                        Sin API externas usando Ollama
+                    {% else %}
+                        No external APIs using Ollama
+                    {% endif %}
+                </p>
+            </div>
+            <div class="feature">
+                <span class="icon">🔒</span>
+                <h3>
+                    {% if g.lang_code == 'es' %}
+                        Privado
+                    {% else %}
+                        Private
+                    {% endif %}
+                </h3>
+                <p>
+                    {% if g.lang_code == 'es' %}
+                        Tus datos permanecen en tu máquina
+                    {% else %}
+                        Your data stays on your machine
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+        <a href="{{ url_for('chat.chat_page', lang_code=g.lang_code) }}" class="cta-button">
+            {% if g.lang_code == 'es' %}
+                Comenzar Chat →
+            {% else %}
+                Start Chat →
+            {% endif %}
+        </a>
+    </div>
+</div>
+{% endblock %}
