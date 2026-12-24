@@ -3,7 +3,7 @@ Flask-Babel==4.0.0
 Flask-RESTful==0.3.10
 Jinja2==3.1.4
 Werkzeug==3.0.3
-requests==2.31.0
+requests==2.34.2
 langdetect==1.0.9
 python-dotenv==1.0.1
 gunicorn==23.0.0
