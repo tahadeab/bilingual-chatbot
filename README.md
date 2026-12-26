@@ -1,5 +1,7 @@
 # 🤖 Bilingual AI Chatbot
 
+[![CI](https://github.com/tahadeab/bilingual-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/tahadeab/bilingual-chatbot/actions/workflows/ci.yml)
+
 [![CodeQL](https://github.com/tahadeab/bilingual-chatbot/actions/workflows/codeql.yml/badge.svg)](https://github.com/tahadeab/bilingual-chatbot/actions/workflows/codeql.yml)
 
 A professional bilingual (English/Spanish) AI chatbot powered by Flask and Ollama — designed as a graduation project.

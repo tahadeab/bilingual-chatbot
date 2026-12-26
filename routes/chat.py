@@ -14,15 +14,15 @@ If the user's query is in Spanish or contains Spanish context, respond in Spanis
 Be natural, conversational, and helpful."""
 
 @bp.route('/')
-def index():
+def index(lang_code=None):
     return render_template('index.html')
 
 @bp.route('/chat')
-def chat_page():
+def chat_page(lang_code=None):
     return render_template('chat.html')
 
 @bp.route('/api/chat', methods=['POST'])
-def chat_api():
+def chat_api(lang_code=None):
     data = request.get_json()
     user_message = data.get('message', '').strip()
     model = data.get('model', DEFAULT_MODEL)
@@ -54,7 +54,7 @@ def chat_api():
         return jsonify({'error': f'Server error: {str(e)}'}), 500
 
 @bp.route('/api/models', methods=['GET'])
-def get_models():
+def get_models(lang_code=None):
     """Fetch available models from Ollama"""
     try:
         response = requests.get('http://localhost:11434/api/tags', timeout=5)

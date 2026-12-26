@@ -10,10 +10,9 @@ SUPPORTED_LANGUAGES = ['en', 'es']
 DEFAULT_LANGUAGE = 'en'
 
 # Initialize Babel
-babel = Babel(app)
+babel = Babel()
 
 # Locale and timezone selectors
-@babel.localeselector
 def get_locale():
     # Check URL parameter first
     lang = request.args.get('lang')
@@ -27,9 +26,10 @@ def get_locale():
     # Fallback to request accept languages
     return request.accept_languages.best_match(SUPPORTED_LANGUAGES) or DEFAULT_LANGUAGE
 
-@babel.timezoneselector
 def get_timezone():
     return 'UTC'
+
+babel.init_app(app, locale_selector=get_locale, timezone_selector=get_timezone)
 
 # Language middleware
 @app.before_request
@@ -46,14 +46,9 @@ def root_redirect():
     """Redirect root to default language"""
     return redirect(url_for('chat.index', lang_code=DEFAULT_LANGUAGE))
 
-# Create language-specific blueprints
-def register_chat_blueprint(lang_code):
-    from routes.chat import bp as chat_bp
-    app.register_blueprint(chat_bp, url_prefix=f'/{lang_code}')
-
-# Register blueprints for all supported languages
-for lang in SUPPORTED_LANGUAGES:
-    register_chat_blueprint(lang)
+# Register the chat blueprint once; its routes handle every /<lang_code>/ prefix
+from routes.chat import bp as chat_bp
+app.register_blueprint(chat_bp)
 
 # Error handlers
 @app.errorhandler(404)
