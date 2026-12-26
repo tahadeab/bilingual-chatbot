@@ -4,7 +4,7 @@
 
 [![CodeQL](https://github.com/tahadeab/bilingual-chatbot/actions/workflows/codeql.yml/badge.svg)](https://github.com/tahadeab/bilingual-chatbot/actions/workflows/codeql.yml)
 
-A professional bilingual (English/Spanish) AI chatbot powered by Flask and Ollama — designed as a graduation project.
+A professional bilingual (English/Spanish) AI chatbot powered by Flask and Ollama .
 
 ## ✨ Features
 
