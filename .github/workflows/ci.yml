@@ -34,3 +34,6 @@ jobs:
 
       - name: Smoke-test Flask app import
         run: python -c "import app; c = app.app.test_client(); assert c.get('/en/').status_code == 200; assert c.get('/es/').status_code == 200; print('Flask routes smoke-tested successfully')"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v

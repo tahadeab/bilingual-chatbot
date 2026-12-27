@@ -1,10 +1,12 @@
 from flask import Blueprint, render_template, request, jsonify
 import requests
 import json
+import os
 
 bp = Blueprint('chat', __name__, url_prefix='/<lang_code>')
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
+OLLAMA_BASE_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434").rstrip("/")
+OLLAMA_URL = f"{OLLAMA_BASE_URL}/api/generate"
 DEFAULT_MODEL = "llama3.2"
 
 MULTILINGUAL_PROMPT = """You are a helpful bilingual assistant. 

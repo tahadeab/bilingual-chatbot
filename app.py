@@ -1,6 +1,9 @@
 from flask import Flask, g, redirect, url_for, request
 from flask_babel import Babel, _, lazy_gettext as _l
+from dotenv import load_dotenv
 import os
+
+load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-key-change-in-production')

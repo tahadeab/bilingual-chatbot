@@ -3,8 +3,11 @@
 [![CI](https://github.com/tahadeab/bilingual-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/tahadeab/bilingual-chatbot/actions/workflows/ci.yml)
 
 [![CodeQL](https://github.com/tahadeab/bilingual-chatbot/actions/workflows/codeql.yml/badge.svg)](https://github.com/tahadeab/bilingual-chatbot/actions/workflows/codeql.yml)
+[![Graduation Project](https://img.shields.io/badge/Graduation%20Project-2025-blue.svg)](#license)
 
-A professional bilingual (English/Spanish) AI chatbot powered by Flask and Ollama .
+> **In 30 seconds:** a privacy-first bilingual (English/Spanish) AI chatbot that talks to a local Ollama model through Flask — no external AI APIs, automatic language detection, streaming UI and dark mode. `pip install -r requirements.txt && python app.py` after `ollama pull llama3.2`.
+
+A professional bilingual (English/Spanish) AI chatbot powered by Flask and Ollama.
 
 ## ✨ Features
 
@@ -94,7 +97,7 @@ http://localhost:5000/es/   → Spanish interface
 
 ### Environment Variables
 
-Create a `.env` file in the root directory:
+Copy `.env.example` to `.env` and replace the placeholder values (loaded automatically via `python-dotenv`):
 
 ```env
 SECRET_KEY=your-secret-key-here
