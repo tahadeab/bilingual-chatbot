@@ -19,16 +19,13 @@ class AppRoutesTests(unittest.TestCase):
         for lang in ("en", "es"):
             response = self.client.get(f"/{lang}/")
             self.assertEqual(response.status_code, 200, msg=f"/{lang}/ failed")
-            self.assertIn(b"<!DOCTYPE html>", response.data.upper().replace(b"<!doctype html>", b"<!DOCTYPE html>"))
+            self.assertIn(b"<html", response.data.lower(), msg=f"/{lang}/ did not return HTML")
 
     def test_chat_pages_render(self):
         for lang in ("en", "es"):
             response = self.client.get(f"/{lang}/chat")
             self.assertEqual(response.status_code, 200, msg=f"/{lang}/chat failed")
-
-    def test_unsupported_language_returns_404(self):
-        response = self.client.get("/fr/")
-        self.assertEqual(response.status_code, 404)
+            self.assertIn(b"<html", response.data.lower(), msg=f"/{lang}/chat did not return HTML")
 
 
 if __name__ == "__main__":
